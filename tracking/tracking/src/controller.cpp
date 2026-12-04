@@ -40,8 +40,8 @@ double Controller::angularUpdate(const Eigen::Vector2d& target) const
 {
     double theta = std::atan2(target[1], target[0]);
 
-    // Stop rotating if the angular error is too large (±60 deg)
-    if (std::abs(theta) > M_PI / 3.0){
+    // Suppress turning when the absolute heading error exceeds 90 degrees.
+    if (std::abs(theta) > M_PI / 2.0){
         return 0.0;
     }
 
@@ -73,6 +73,9 @@ double Controller::trajAngularUpdate(double v_current, int degree,
     // Compute feedback
     const double traj_yaw = std::atan2(dy_dt, dx_dt);
     const double yaw_err = wrapToPi(traj_yaw);
+    if (std::abs(yaw_err) > M_PI / 2.0) {
+        return 0.0;
+    }
     const double omega_fb = angularGainMap(v_current, 0.01) * yaw_err;
 
     return checkLimits(omega_ff + omega_fb, omega_min_, omega_max_);
