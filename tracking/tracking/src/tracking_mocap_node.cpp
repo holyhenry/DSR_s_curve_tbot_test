@@ -461,6 +461,7 @@ void MocapTrackingNode::runControlStep(bool diagnostic_only)
     Eigen::Vector2d angular_target = target;
     if (formation_type_ == "v_formation") {
         angular_target = getVFormationTarget();
+        target = getVFormationTarget();
         ROS_INFO_THROTTLE(1.0, "[V] LOS target=(%.3f, %.3f), linear target=(%.3f, %.3f)",
                           angular_target.x(), angular_target.y(), target.x(), target.y());
     }
