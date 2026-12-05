@@ -317,7 +317,7 @@ void TrackingNode::runControlStep()
             break;
     }
     // The follower is at the local origin; suppress turning within 1 cm of its steering target.
-    if (angular_target.norm() < 0.01) {
+    if (angular_target.norm() < 0.02) {
         angular_controller = 0.0;
     }
     std::vector<double> cmd = controller_.step(linear_controller,

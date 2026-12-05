@@ -24,7 +24,7 @@
   <arg name="ctrl_mode" default="DSR"/>
   <arg name="ang_ctrl_mode" default="LOS"/>
   <arg name="alpha" default="0.3"/>
-  <arg name="alpha_angle" default="3.0"/>
+  <arg name="alpha_angle" default="1.5"/>
   <arg name="beta1" default="0.8"/>
   <arg name="beta2" default="0.94"/>
   <arg name="tau" default="0.04"/>
