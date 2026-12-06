@@ -148,6 +148,7 @@ private:
 
     // Helper functions
     Eigen::Vector2d getVFormationTarget() const;
+    Eigen::Vector2d getOffsetTarget() const;
     double normalizeNodeTime(const ros::Time& t);
     double normalizeMocapTime(const ros::Time& t);
     double normalizeOdomTime(const ros::Time& t);

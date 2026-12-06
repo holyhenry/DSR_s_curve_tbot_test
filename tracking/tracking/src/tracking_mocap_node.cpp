@@ -436,6 +436,17 @@ Eigen::Vector2d MocapTrackingNode::getVFormationTarget() const
     return leader_local_state_ + R * offset;
 }
 
+Eigen::Vector2d MocapTrackingNode::getOffsetTarget() const
+{
+    const double side = (follower_indx_ == 0) ? arrow_b_ : -arrow_b_;
+    const Eigen::Vector2d offset(-arrow_a_/2, side);
+    const double c = std::cos(leader_relative_yaw_);
+    const double s = std::sin(leader_relative_yaw_);
+    Eigen::Matrix2d R;
+    R << c, -s, s, c;
+    return leader_local_state_ + R * offset;
+}
+
 void MocapTrackingNode::runControlStep(bool diagnostic_only)
 {
     if (!odomReady() || !mocapReady() || !have_valid_mocap_ || !history_initialized_ ||
@@ -460,7 +471,7 @@ void MocapTrackingNode::runControlStep(bool diagnostic_only)
     Eigen::Vector2d target = controller_.getTarget(MEMORY_MODE);
     Eigen::Vector2d angular_target = target;
     if (formation_type_ == "v_formation") {
-        angular_target = getVFormationTarget();
+        angular_target = getOffsetTarget();
         target = getVFormationTarget();
         ROS_INFO_THROTTLE(1.0, "[V] LOS target=(%.3f, %.3f), linear target=(%.3f, %.3f)",
                           angular_target.x(), angular_target.y(), target.x(), target.y());
