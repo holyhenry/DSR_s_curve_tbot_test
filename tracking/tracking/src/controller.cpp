@@ -41,7 +41,7 @@ double Controller::angularUpdate(const Eigen::Vector2d& target) const
     double theta = std::atan2(target[1], target[0]);
 
     // Suppress turning when the absolute heading error exceeds 90 degrees.
-    if (std::abs(theta) > M_PI / 3.0){
+    if (std::abs(theta) > M_PI / 2.0){
         return 0.0;
     }
 
