@@ -438,7 +438,7 @@ Eigen::Vector2d MocapTrackingNode::getVFormationTarget() const
 
 Eigen::Vector2d MocapTrackingNode::getOffsetTarget() const
 {
-    const double side = (follower_indx_ == 0) ? arrow_b_ : -arrow_b_;
+    const double side = (follower_indx_ == 0) ? arrow_b_/2 : -arrow_b_/2;
     const Eigen::Vector2d offset(-arrow_a_/2, side);
     const double c = std::cos(leader_relative_yaw_);
     const double s = std::sin(leader_relative_yaw_);
